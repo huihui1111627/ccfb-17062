@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farmloader"
+version = "0.1.0"
+description = "Deterministic, resumable, multi-node remote-sensing tile data loader"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+include = ["farmloader*"]
+
+[tool.setuptools.package-data]
+farmloader = ["web/*.html", "web/*.js", "web/*.css"]

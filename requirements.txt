@@ -1,0 +1,3 @@
+# farmloader only needs NumPy at runtime; the dashboard and tests use the
+# Python standard library alone.
+numpy>=1.24

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>farmloader · 训练数据分配监控</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header>
+  <h1>farmloader 数据分配监控</h1>
+  <div class="controls">
+    <label>轮次
+      <select id="epoch-select"></select>
+    </label>
+    <label><input type="checkbox" id="auto-refresh" checked /> 自动刷新 (1s)</label>
+    <span id="status-line" class="muted"></span>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="overview-card">
+    <h2>总览</h2>
+    <div id="overview" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>节点进度与分片分配</h2>
+    <div id="nodes"></div>
+  </section>
+
+  <section class="card">
+    <h2>读取进程吞吐（tiles/s）</h2>
+    <div id="throughput"></div>
+  </section>
+
+  <section class="card">
+    <h2>打乱程度统计（逻辑顺序 vs 物理读取顺序）</h2>
+    <div id="shuffle"></div>
+  </section>
+
+  <section class="card">
+    <h2>样本读取次数分布</h2>
+    <p class="muted">
+      逻辑分布 = 训练实际收到的次数（每轮健康运行时应为 {1: N}）；
+      物理分布 = 磁盘实际读取次数（崩溃重试会让部分样本 &gt;1）。
+    </p>
+    <div id="read-dist"></div>
+  </section>
+
+  <section class="card">
+    <h2>段 / 分片明细（当前轮）</h2>
+    <div class="table-wrap">
+      <table id="segment-table">
+        <thead>
+          <tr>
+            <th>段 ID</th><th>节点</th><th>进程</th><th>逻辑区间</th>
+            <th>分片</th><th>样本数</th><th>状态</th><th>尝试次数</th><th>耗时(s)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>事件（崩溃 / 重试 / 检查点 / 权重调整 / 拓扑变更）</h2>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:root {
+  --bg: #0f141b;
+  --panel: #18202b;
+  --panel2: #1f2a38;
+  --border: #2b3a4d;
+  --text: #dbe4ef;
+  --muted: #8497ad;
+  --accent: #4da3ff;
+  --green: #35c48a;
+  --amber: #f0b450;
+  --red: #ef6a6a;
+  --purple: #a78bfa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+header {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 14px; margin: 0 0 12px; color: var(--accent); }
+
+.controls { display: flex; gap: 18px; align-items: center; }
+.controls label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+select, input { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; }
+
+main { padding: 18px 22px 60px; display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.metric { background: var(--panel2); border-radius: 8px; padding: 10px 12px; }
+.metric .k { color: var(--muted); font-size: 11px; }
+.metric .v { font-size: 18px; font-weight: 600; margin-top: 3px; }
+.muted { color: var(--muted); }
+
+.node { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px;
+  background: var(--panel2); }
+.node-head { display: flex; justify-content: space-between; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
+.bar { height: 10px; background: #0c1118; border-radius: 6px; overflow: hidden; }
+.bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green));
+  transition: width 0.4s ease; }
+.shard-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.chip { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #243246; color: var(--muted);
+  border: 1px solid var(--border); font-family: ui-monospace, monospace; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--panel); }
+.table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.state-done { color: var(--green); }
+.state-running { color: var(--amber); }
+.state-queued { color: var(--muted); }
+.retried { color: var(--red); font-weight: 600; }
+
+.bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 10px; }
+.bar-col { flex: 0 0 auto; min-width: 46px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.bar-col .b { width: 34px; border-radius: 5px 5px 0 0; background: var(--accent); }
+.bar-col.physical .b { background: var(--purple); }
+.bar-col .n { font-size: 11px; color: var(--muted); }
+.bar-col .l { font-size: 11px; }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 22px; }
+.kv div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--border);
+  padding: 4px 0; }
+.kv .k { color: var(--muted); }
+
+.events { max-height: 260px; overflow: auto; font-family: ui-monospace, monospace; font-size: 12px; }
+.event { padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.event .t { color: var(--muted); margin-right: 8px; }
+.ev-crash, .ev-requeue, .ev-worker_crash { color: var(--red); }
+.ev-checkpoint, .ev-resume { color: var(--green); }
+.ev-topology, .ev-replan { color: var(--amber); }
+
+.pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.pill.running { background: #3a2f16; color: var(--amber); }
+.pill.done { background: #14362a; color: var(--green); }
